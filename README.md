@@ -1,6 +1,6 @@
 # Code and data for "Three transiting planet candidates around M dwarfs in TESS full-frame images"
 
-Fatima Kaleem, version 1.0, 25 December 2026. The code was written by Claude Opus 5.6 (Anthropic).
+Fatima Kaleem, version 1.0, 25 December 2026. The paper is on Zenodo: https://doi.org/10.5281/zenodo.25626857. The code was written by Claude Opus 5.6 (Anthropic).
 
 The candidates are TIC 237217148, TIC 367855461 and TIC 272751709. They are planet candidates, not confirmed planets.
 
