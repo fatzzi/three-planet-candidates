@@ -1,0 +1,6 @@
+figure1.pdf
+figure1.png
+fit_parameters_refit.csv
+__pycache__/
+from_images/cutouts/
+from_images/second_analysis_light_curves.csv.gz

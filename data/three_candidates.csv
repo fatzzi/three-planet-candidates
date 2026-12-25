@@ -1,0 +1,4 @@
+tic,gaia_dr3,ra_deg,dec_deg,tess_mag,distance_pc,period_days,period_err,mid_transit_bjd,mid_transit_err,duration_hours,depth_percent_low,depth_percent_high,radius_earth_if_single_star,radius_err,status
+237217148,2288240175947160960,295.492231,74.277029,15.27,419,3.762547,0.000006,2459724.3362,0.0018,2.35,1.3,1.6,7.9,0.8,"planet candidate, not confirmed"
+367855461,2266627488197042176,276.728517,72.431277,15.43,298,3.542020,0.000004,2459669.2442,0.0008,1.92,1.7,2.5,7.5,0.8,"planet candidate, not confirmed"
+272751709,1646518731314365184,237.054753,68.426923,15.67,281,3.187971,0.000005,2459664.7898,0.0010,1.51,1.2,1.6,5.8,0.6,"planet candidate, not confirmed"
