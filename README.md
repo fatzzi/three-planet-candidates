@@ -1,8 +1,26 @@
 # Code and data for "Three transiting planet candidates around M dwarfs in TESS full-frame images"
 
-Fatima Kaleem, version 1.0, 25 December 2026. The paper is on Zenodo: https://doi.org/10.5281/zenodo.25626857. The code was written by Claude Opus 5.6 (Anthropic).
+Fatima Kaleem, version 1.1, 25 December 2026. The paper is on Zenodo: https://doi.org/10.5281/zenodo.25626857. Zenodo has version 1.0 of the paper and code. The correction below is not there yet. The code was written by Claude Opus 5.6 (Anthropic).
 
 The candidates are TIC 237217148, TIC 367855461 and TIC 272751709. They are planet candidates, not confirmed planets.
+
+## Correction to version 1.0 of the paper
+
+For TIC 367855461, the paper gives a radius of about 10.6 Earth radii if the host is two equal stars. **It should be about 8.2 Earth radii.** Version 1.0 kept each star as large as a single star, but each star of an equal pair would be smaller, about 0.39 solar radii (Mann et al. 2015, ApJ, 804, 64, doi:10.1088/0004-637X/804/1/64). The radius for a single host, 7.5 ± 0.8 Earth radii, is unchanged.
+
+New tests since version 1.0, in the order TIC 237217148, TIC 367855461, TIC 272751709:
+
+| Test | 237217148 | 367855461 | 272751709 |
+|---|---|---|---|
+| Depth of odd transits (%) | 1.26 ± 0.09 | 1.76 ± 0.11 | 1.16 ± 0.11 |
+| Depth of even transits (%) | 1.27 ± 0.09 | 1.71 ± 0.10 | 1.11 ± 0.11 |
+| Depth at phase 0.5 (%), negative = brighter | 0.09 ± 0.07 | -0.02 ± 0.07 | -0.17 ± 0.08 |
+| Dip position, east (arcsec) | +0.9 ± 0.9 | +1.9 ± 0.6 | -1.5 ± 1.1 |
+| Dip position, north (arcsec) | +3.0 ± 1.0 | -0.6 ± 0.9 | -2.8 ± 0.7 |
+| Twice the period, Δχ², pixel photometry | 27 ± 14 | 22 ± 11 | 17 ± 8 |
+| Twice the period, Δχ², TGLC | 32 ± 8 | 14 ± 9 | 12 ± 6 |
+
+A positive Δχ² favours a planet over two equal stars eclipsing at twice the period. The preference is only about 2σ for TIC 367855461 and TIC 272751709, so two eclipsing stars are disfavoured but not excluded.
 
 ## Quick start
 
@@ -12,12 +30,15 @@ Needs Python 3.12 or newer. The versions in `requirements.txt` are the ones used
     python3 1_make_figure.py       # seconds: draws Figure 1
     python3 2_check_signals.py     # under a minute on 4 cores: blind period search, depths and significances
     python3 3_fit_transits.py      # about 2 minutes on 4 cores: fits the transits again
+    python3 4_twice_the_period.py  # seconds: tests two equal stars at twice the period
 
-These three scripts need only the files in `data/`, with no download.
+These four scripts need only the files in `data/`, with no download.
 
 - `1_make_figure.py` writes `figure1.pdf` and `figure1.png`. After step 3 it can also draw the new fit: `python3 1_make_figure.py fit_parameters_refit.csv`.
-- `2_check_signals.py` gives the "second analysis" row of Table 2.
+- `2_check_signals.py` gives the "second analysis" row of Table 2, and the depths of odd and even transits and at phase 0.5.
 - `3_fit_transits.py` prints each result beside the published one. The sampler is random, so results differ slightly from the published values, by much less than their errors. In the paper, the period and mid-transit time come from the `pixel` fit, and the duration and impact parameter are averages of the two fits.
+- `4_twice_the_period.py` gives the test at twice the period, and the planet radius if a host is an equal pair.
+- The dip positions were measured with `original_code/first_analysis/dip_positions.py`, which needs pixel files that are not included.
 
 ## Starting from the TESS images
 
